@@ -1,0 +1,13 @@
+apiVersion: stable.dwk/v1
+kind: DummySite
+metadata:
+  name: example
+spec:
+  website_url: https://example.com/
+---
+apiVersion: stable.dwk/v1
+kind: DummySite
+metadata:
+  name: kubernetes-wiki
+spec:
+  website_url: https://en.wikipedia.org/wiki/Kubernetes

@@ -53,6 +53,7 @@ Each exercise number below links to its release. The column next to it links to 
 | **[4.8](https://github.com/lsxol/kubernetes_mooc_fi/releases/tag/4.8)** | The project, step 24 | [`argocd`](https://github.com/lsxol/kubernetes_mooc_fi/tree/4.8/argocd)<br>[`kustomization.yaml`](https://github.com/lsxol/kubernetes_mooc_fi/blob/4.8/kustomization.yaml)<br>[`.github/workflows/main.yaml`](https://github.com/lsxol/kubernetes_mooc_fi/blob/4.8/.github/workflows/main.yaml) |
 | **[4.9](https://github.com/lsxol/kubernetes_mooc_fi/releases/tag/4.9)** | The project, step 25 | [`project`](https://github.com/lsxol/kubernetes_mooc_fi/tree/4.9/project)<br>[`argocd`](https://github.com/lsxol/kubernetes_mooc_fi/tree/4.9/argocd)<br>[`broadcaster`](https://github.com/lsxol/kubernetes_mooc_fi/tree/4.9/broadcaster)<br>[`.github/workflows/main.yaml`](https://github.com/lsxol/kubernetes_mooc_fi/blob/4.9/.github/workflows/main.yaml) |
 | **[4.10](https://github.com/lsxol/kubernetes_mooc_fi/releases/tag/4.10)** | The project, the grande finale | [`kubernetes_mooc_fi-config`](https://github.com/lsxol/kubernetes_mooc_fi-config)<br>[`.github/workflows/main.yaml`](https://github.com/lsxol/kubernetes_mooc_fi/blob/4.10/.github/workflows/main.yaml) |
+| **[5.1](https://github.com/lsxol/kubernetes_mooc_fi/releases/tag/5.1)** | DIY CRD & Controller | [`dummysite`](https://github.com/lsxol/kubernetes_mooc_fi/tree/5.1/dummysite) |
 
 ## The apps
 
@@ -61,6 +62,7 @@ Each exercise number below links to its release. The column next to it links to 
 - [`todo-app`](https://github.com/lsxol/kubernetes_mooc_fi/tree/master/todo-app/todo-app) is the project frontend
 - [`todo-backend-app`](https://github.com/lsxol/kubernetes_mooc_fi/tree/master/todo-backend-app) is the project backend
 - [`broadcaster`](https://github.com/lsxol/kubernetes_mooc_fi/tree/master/broadcaster) forwards the todo events from NATS to a webhook
+- [`dummysite`](https://github.com/lsxol/kubernetes_mooc_fi/tree/master/dummysite) is a TypeScript controller for the `DummySite` custom resource, it serves a copy of any website
 
 Each of them has its own README with the startup steps.
 
@@ -86,6 +88,8 @@ log_output and ping-pong are deployed the same way by [`.github/workflows/logout
 `exercises` holds log_output, ping-pong and the ping-pong database.
 
 `project-staging` and `project-production` hold the project, `nats` holds NATS. ArgoCD creates them when it syncs.
+
+Chapter 6 runs on a local k3d cluster again. The DummySite controller and the sites it creates live in `default`.
 
 
 ## 3.9. DBaaS vs DIY
