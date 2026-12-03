@@ -7,13 +7,13 @@ resources:
 images:
 - name: lsxol/greeter
   newName: lsxol/greeter
-  newTag: latest
+  newTag: 8fb1872b2eeb86fffc8aa221c51939f9050db683
 - name: lsxol/log-output
   newName: lsxol/log-output
-  newTag: 9f614eb501ae0169651cb3446cd6b1828c62d342
+  newTag: 8fb1872b2eeb86fffc8aa221c51939f9050db683
 - name: lsxol/log-reader
   newName: lsxol/log-reader
-  newTag: 9f614eb501ae0169651cb3446cd6b1828c62d342
+  newTag: 8fb1872b2eeb86fffc8aa221c51939f9050db683
 - name: lsxol/ping-pong
   newName: lsxol/ping-pong
-  newTag: 9f614eb501ae0169651cb3446cd6b1828c62d342
+  newTag: 8fb1872b2eeb86fffc8aa221c51939f9050db683
