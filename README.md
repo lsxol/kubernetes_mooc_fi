@@ -55,6 +55,7 @@ Each exercise number below links to its release. The column next to it links to 
 | **[4.10](https://github.com/lsxol/kubernetes_mooc_fi/releases/tag/4.10)** | The project, the grande finale | [`kubernetes_mooc_fi-config`](https://github.com/lsxol/kubernetes_mooc_fi-config)<br>[`.github/workflows/main.yaml`](https://github.com/lsxol/kubernetes_mooc_fi/blob/4.10/.github/workflows/main.yaml) |
 | **[5.1](https://github.com/lsxol/kubernetes_mooc_fi/releases/tag/5.1)** | DIY CRD & Controller | [`dummysite`](https://github.com/lsxol/kubernetes_mooc_fi/tree/5.1/dummysite) |
 | **[5.2](https://github.com/lsxol/kubernetes_mooc_fi/releases/tag/5.2)** | Getting started with Istio | [`README.md`](https://github.com/lsxol/kubernetes_mooc_fi/blob/5.2/README.md#52-getting-started-with-istio) |
+| **[5.3](https://github.com/lsxol/kubernetes_mooc_fi/releases/tag/5.3)** | Log app, the Kiali way | [`greeter`](https://github.com/lsxol/kubernetes_mooc_fi/tree/5.3/greeter)<br>[`log_output`](https://github.com/lsxol/kubernetes_mooc_fi/tree/5.3/log_output)<br>[`.github/workflows/logoutput.yml`](https://github.com/lsxol/kubernetes_mooc_fi/blob/5.3/.github/workflows/logoutput.yml) |
 
 ## The apps
 
@@ -63,6 +64,7 @@ Each exercise number below links to its release. The column next to it links to 
 - [`todo-app`](https://github.com/lsxol/kubernetes_mooc_fi/tree/master/todo-app/todo-app) is the project frontend
 - [`todo-backend-app`](https://github.com/lsxol/kubernetes_mooc_fi/tree/master/todo-backend-app) is the project backend
 - [`broadcaster`](https://github.com/lsxol/kubernetes_mooc_fi/tree/master/broadcaster) forwards the todo events from NATS to a webhook
+- [`greeter`](https://github.com/lsxol/kubernetes_mooc_fi/tree/master/greeter) is a TypeScript service that answers with a greeting, the log output app shows it in two versions split 75/25
 - [`dummysite`](https://github.com/lsxol/kubernetes_mooc_fi/tree/master/dummysite) is a TypeScript controller for the `DummySite` custom resource, it serves a copy of any website
 
 Each of them has its own README with the startup steps.
@@ -86,7 +88,7 @@ log_output and ping-pong are deployed the same way by [`.github/workflows/logout
 
 ## Namespaces
 
-`exercises` holds log_output, ping-pong and the ping-pong database.
+`exercises` holds log_output, ping-pong, the ping-pong database and since 5.3 the greeter. It is in the Istio ambient mesh with its own waypoint.
 
 `project-staging` and `project-production` hold the project, `nats` holds NATS. ArgoCD creates them when it syncs.
 

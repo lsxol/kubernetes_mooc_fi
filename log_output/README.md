@@ -12,14 +12,17 @@ Both are single-file Java programs the JDK runs directly (`java App.java` on ecl
 
 ## What the reader shows
 
-A GET on the root path gives you four lines:
+A GET on the root path gives you five lines:
 
 ```
 file content: this text is from file
 env variable: MESSAGE=hello world
 2026-08-12T10:15:30.123Z: 3f2b1c8e-...
-Ping / Pongs: 12
+Ping-Pongs: 12
+greetings: hello from v1
 ```
+
+The last line comes from the [greeter](../greeter) at `URI_GREETER`, `hello from v1` or `hi from v2` depending on where the mesh sent the request.
 
 The first line is read from `/usr/src/app/config/information.txt`, which is mounted from the ConfigMap. The second is the `MESSAGE` key of the same ConfigMap, passed in as an environment variable. The third is the newest line the writer wrote to the shared file. The last one is fetched from whatever address sits in the `URI_PINGPONG` ConfigMap key, with `/count` added to the end; if ping-pong can't be reached, the reader logs the error and shows `0`.
 
@@ -29,10 +32,15 @@ Everything goes into the `exercises` namespace.
 
 - `manifests/deployment.yaml` has both containers, the shared volume and the ConfigMap mounts
 - `manifests/service.yaml` is a ClusterIP Service on port 2345, forwarding to 8080
-- `manifests/configmap.yaml` holds `information.txt`, `MESSAGE` and `URI_PINGPONG`
-- `manifests/gateway.yaml` is the Gateway, class `gke-l7-global-external-managed`, one HTTP listener on port 80
+- `manifests/configmap.yaml` holds `information.txt`, `MESSAGE`, `URI_PINGPONG` and `URI_GREETER`
+- `manifests/namespace.yaml` is the `exercises` namespace, in Istio ambient mode and using the waypoint
+- `manifests/waypoint.yaml` is the namespace's waypoint, the L7 proxy that applies the greeter's traffic split
+- `manifests/gateway.yaml` is the Gateway, class `istio`, one HTTP listener on port 80
 - `manifests/route.yaml` is the HTTPRoute attached to it: `/log_output` goes here, `/pingpong` goes to the ping-pong app, rewritten to `/` on the way
-- `manifests/healthcheckpolicy.yaml` is a GKE HealthCheckPolicy for the ping-pong Service, see below
+
+`kustomization.yaml` also pulls in [ping-pong](../ping-pong/manifests) and the [greeter](../greeter/manifests).
+
+Since 5.3 the app runs in the Istio service mesh on a local k3d cluster, at `http://localhost:9080/log_output`. Up to 4.10 it ran on GKE with the class `gke-l7-global-external-managed` and a GKE HealthCheckPolicy for ping-pong. The sections below describe that setup.
 
 The shared `log.txt` lives on an `emptyDir` now, so it only has to survive as long as the pod does. The PersistentVolume and PersistentVolumeClaim in [shared/manifests](../shared/manifests) are what it used on the local k3d cluster; they're pinned to a node there and don't apply on GKE.
 

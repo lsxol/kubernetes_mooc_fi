@@ -3,7 +3,11 @@ kind: Kustomization
 resources:
 - manifests
 - ../ping-pong/manifests
+- ../greeter/manifests
 images:
+- name: lsxol/greeter
+  newName: lsxol/greeter
+  newTag: latest
 - name: lsxol/log-output
   newName: lsxol/log-output
   newTag: 9f614eb501ae0169651cb3446cd6b1828c62d342

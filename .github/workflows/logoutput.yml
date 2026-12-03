@@ -7,6 +7,7 @@ on:
     paths:
       - 'log_output/**'
       - 'ping-pong/**'
+      - 'greeter/**'
       - '.github/workflows/logoutput.yml'
 
 permissions:
@@ -38,6 +39,11 @@ jobs:
           docker build -t lsxol/log-output:${GITHUB_SHA} ./log_output/writer
           docker push lsxol/log-output:${GITHUB_SHA}
 
+      - name: Build and publish greeter
+        run: |
+          docker build -t lsxol/greeter:${GITHUB_SHA} ./greeter
+          docker push lsxol/greeter:${GITHUB_SHA}
+
       - name: Install java
         uses: actions/setup-java@v5
         with:
@@ -62,6 +68,7 @@ jobs:
           kustomize edit set image lsxol/log-reader=lsxol/log-reader:${GITHUB_SHA}
           kustomize edit set image lsxol/log-output=lsxol/log-output:${GITHUB_SHA}
           kustomize edit set image lsxol/ping-pong=lsxol/ping-pong:${GITHUB_SHA}
+          kustomize edit set image lsxol/greeter=lsxol/greeter:${GITHUB_SHA}
 
       - name: Commit updated kustomization.yaml
         uses: EndBug/add-and-commit@v10

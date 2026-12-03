@@ -30,12 +30,24 @@ public class App {
                 System.err.println("Error fetching ping-pong count: " + e.getMessage());
                 pingPongCount = "0";
             }
-            
+            String greeting;
+            try {
+                HttpRequest request = HttpRequest.newBuilder()
+                .uri(URI.create(System.getenv("URI_GREETER")))
+                .timeout(Duration.ofSeconds(2))
+                .build();
+            greeting = client.send(request, HttpResponse.BodyHandlers.ofString()).body();
+            } catch (Exception e) {
+                System.err.println("Error fetching greeting: " + e.getMessage());
+                greeting = "no greeting";
+            }
+
             String uuidFromLog = logLines.size() > 0 ? logLines.get(logLines.size() - 1) : "No log entries yet";
             String response = "file content: " + fileContent
                 + "\nenv variable: MESSAGE=" + System.getenv("MESSAGE")
                 + "\n" + uuidFromLog
-                + "\nPing-Pongs: " + pingPongCount;
+                + "\nPing-Pongs: " + pingPongCount
+                + "\ngreetings: " + greeting;
             exchange.sendResponseHeaders(200, response.getBytes().length);
             try (OutputStream os = exchange.getResponseBody()) {
                 os.write(response.getBytes());

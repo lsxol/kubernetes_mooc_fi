@@ -50,3 +50,8 @@ spec:
                 configMapKeyRef:
                   name: log-output-configmap
                   key: URI_PINGPONG
+            - name: URI_GREETER
+              valueFrom:
+                configMapKeyRef:
+                  name: log-output-configmap
+                  key: URI_GREETER

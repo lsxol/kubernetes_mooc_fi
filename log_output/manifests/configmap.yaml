@@ -8,3 +8,4 @@ data:
     this text is from file
   MESSAGE: hello world
   URI_PINGPONG: http://ping-pong-service:80
+  URI_GREETER: http://greeter-svc:80

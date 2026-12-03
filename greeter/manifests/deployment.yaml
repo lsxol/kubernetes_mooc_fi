@@ -1,0 +1,61 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  namespace: exercises
+  name: greeter-v1
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: greeter
+      version: v1
+  template:
+    metadata:
+      labels:
+        app: greeter
+        version: v1
+    spec:
+      containers:
+        - name: greeter
+          image: lsxol/greeter:latest
+          env:
+            - name: GREETING
+              value: hello
+            - name: VERSION
+              value: v1
+          readinessProbe:
+            periodSeconds: 5
+            httpGet:
+              path: /healthz
+              port: 8080
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  namespace: exercises
+  name: greeter-v2
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: greeter
+      version: v2
+  template:
+    metadata:
+      labels:
+        app: greeter
+        version: v2
+    spec:
+      containers:
+        - name: greeter
+          image: lsxol/greeter:latest
+          env:
+            - name: GREETING
+              value: hi
+            - name: VERSION
+              value: v2
+          readinessProbe:
+            periodSeconds: 5
+            httpGet:
+              path: /healthz
+              port: 8080
