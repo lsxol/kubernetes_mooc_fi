@@ -54,6 +54,7 @@ Each exercise number below links to its release. The column next to it links to 
 | **[4.9](https://github.com/lsxol/kubernetes_mooc_fi/releases/tag/4.9)** | The project, step 25 | [`project`](https://github.com/lsxol/kubernetes_mooc_fi/tree/4.9/project)<br>[`argocd`](https://github.com/lsxol/kubernetes_mooc_fi/tree/4.9/argocd)<br>[`broadcaster`](https://github.com/lsxol/kubernetes_mooc_fi/tree/4.9/broadcaster)<br>[`.github/workflows/main.yaml`](https://github.com/lsxol/kubernetes_mooc_fi/blob/4.9/.github/workflows/main.yaml) |
 | **[4.10](https://github.com/lsxol/kubernetes_mooc_fi/releases/tag/4.10)** | The project, the grande finale | [`kubernetes_mooc_fi-config`](https://github.com/lsxol/kubernetes_mooc_fi-config)<br>[`.github/workflows/main.yaml`](https://github.com/lsxol/kubernetes_mooc_fi/blob/4.10/.github/workflows/main.yaml) |
 | **[5.1](https://github.com/lsxol/kubernetes_mooc_fi/releases/tag/5.1)** | DIY CRD & Controller | [`dummysite`](https://github.com/lsxol/kubernetes_mooc_fi/tree/5.1/dummysite) |
+| **[5.2](https://github.com/lsxol/kubernetes_mooc_fi/releases/tag/5.2)** | Getting started with Istio | [`README.md`](https://github.com/lsxol/kubernetes_mooc_fi/blob/5.2/README.md#52-getting-started-with-istio) |
 
 ## The apps
 
@@ -127,3 +128,17 @@ sum(kube_pod_info{namespace="monitoring", created_by_kind="StatefulSet"})
 `kube_pod_info` has one series per pod with the value `1`, so the sum is the pod count. The three pods are Loki's: `loki-0`, `loki-chunks-cache-0` and `loki-results-cache-0`.
 
 ![Prometheus query result](images/prometheus_query.png)
+
+## 5.2. Getting started with Istio
+
+Istio 1.32.1 runs in ambient mode on a local k3d cluster, with the Bookinfo sample in the `default` namespace:
+
+- traffic between the services goes through ztunnel with mTLS, 100% of the edges in Kiali
+- an L4 AuthorizationPolicy lets only the ingress gateway reach `productpage`
+- a waypoint enforces an L7 policy: only `GET` from the `curl` service account is allowed, `DELETE` and calls from `reviews-v1` get `RBAC: access denied`
+- an HTTPRoute splits `reviews` 90/10 between v1 and v2
+- Prometheus and Kiali come from the Istio addons
+
+On k3s v1.35 Istio needs `values.cni.cniBinDir=/var/lib/rancher/k3s/data/cni`, otherwise ztunnel can't start.
+
+![Kiali traffic graph of the default namespace](images/kiali_graph.png)
